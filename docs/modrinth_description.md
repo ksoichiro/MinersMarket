@@ -82,7 +82,7 @@ Sell your mined items to the merchant for gold:
 
 ### Multi-Loader Support
 This mod supports **multiple mod loaders**!
-- **26.1.1–26.3**: Fabric and NeoForge (requires Java 25)
+- **26.1.1–26.4.1**: Fabric and NeoForge (requires Java 25)
 - **26.1**: NeoForge only (requires Java 25)
 - **1.21.1–1.21.11**: Fabric and NeoForge
 - **1.20.1**: Fabric and Forge
@@ -92,6 +92,12 @@ This mod supports **multiple mod loaders**!
 ### Requirements
 
 > Minecraft 26.x requires a **Java 25** runtime.
+
+#### Minecraft 26.4.1
+- **Mod Loader**: Fabric Loader 0.20.1+ with Fabric API 0.170.1+26.4.1, OR NeoForge 26.4.1.7-beta+
+
+#### Minecraft 26.4
+- **Mod Loader**: Fabric Loader 0.20.1+ with Fabric API 0.169.4+26.4, OR NeoForge 26.4.0.6-beta+
 
 #### Minecraft 26.3
 - **Mod Loader**: Fabric Loader 0.19.3+ with Fabric API 0.165.0+26.3, OR NeoForge 26.3.0.100+
@@ -191,6 +197,6 @@ Check out the **Gallery** above for screenshots showcasing:
 
 ---
 
-**Developed for Minecraft Java Edition 1.20.1–26.3**
+**Developed for Minecraft Java Edition 1.20.1–26.4.1**
 
 Race to riches! ⛏️
