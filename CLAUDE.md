@@ -34,7 +34,7 @@ Miner's Market is a Minecraft mod where players compete to earn 10,000 gold by m
 ./gradlew releaseCurseForge    # or -Pjar=<file> for a single JAR
 ```
 
-Note: Tests are excluded from builds (`-x test`). The build system auto-downloads the correct JDK via Foojay toolchain resolver (JDK 25 for 26.x, JDK 21 for 1.21.1+, JDK 17 for 1.20.1). `buildAll` includes the 26.x versions. Gradle 9.9.4 / foojay-resolver 1.0.0.
+Note: Tests are excluded from builds (`-x test`). The build system auto-downloads the correct JDK via Foojay toolchain resolver (JDK 25 for 26.x, JDK 21 for 1.21.1+, JDK 17 for 1.20.1). The Gradle daemon itself runs on JDK 25 for every target, because Fabric Loom 1.20.1 needs it (`gradle/gradle-daemon-jvm.properties`, regenerate with `./gradlew updateDaemonJvm --jvm-version=25`). `buildAll` includes the 26.x versions. Gradle 9.9.4 / foojay-resolver 1.0.0.
 
 The `releaseModrinth` / `releaseCurseForge` tasks come from the `gradle/shared` git submodule ([minecraft-mod-gradle-scripts](https://github.com/ksoichiro/minecraft-mod-gradle-scripts)), applied in `build.gradle`. After a fresh clone, run `git submodule update --init` if the submodule is missing. Release IDs are configured in `gradle.properties` (`modrinth_project_id`, `curseforge_project_id`, `release_project_name`).
 
@@ -124,6 +124,7 @@ Gradle project names differ from directory names. `settings.gradle` dynamically 
 
 Migration caveats (Java sources are otherwise unchanged):
 - The common module's Fabric `@Environment`/`EnvType` usage was previously remapped by Architectury. The NeoForge/Forge modules now add `compileOnly "net.fabricmc:fabric-loader:..."` so these annotations resolve at compile time (CLASS-retention, ignored at runtime). Caveat: NeoForge no longer strips client-only classes server-side.
+- `FabricPlatform` / `NeoForgePlatform` are also loaded on dedicated servers. Keep code that creates a `Screen` in the nested `ClientConfigHooks` class: bytecode verification of a method that passes or returns `ConfigScreen` as a `Screen` loads the client class and crashes the server at startup. A successful build does not catch this, so start a dedicated server (`runServer`) when adding a version or touching client registration.
 - night-config (TOML) is bundled into the Fabric jar via Loom `include(...)` (plus `implementation` for the compile classpath on 26.x); NeoForge/Forge get it from the platform at runtime, so they declare it `compileOnly`.
 
 ### Key Dependencies
