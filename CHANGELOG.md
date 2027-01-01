@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+
+- Minecraft 26.4 and 26.4.1 support (Fabric + NeoForge)
+
 ## [0.5.0]
 
 ### Added

@@ -23,6 +23,10 @@ Compete to strike it rich — mine ores, sell to the merchant, and be the first 
 
 | Minecraft | Mod Loader |
 |-----------|-----------|
+| 26.4.1 | Fabric Loader 0.20.1+ with Fabric API 0.170.1+26.4.1 |
+| 26.4.1 | NeoForge 26.4.1.7-beta+ |
+| 26.4 | Fabric Loader 0.20.1+ with Fabric API 0.169.4+26.4 |
+| 26.4 | NeoForge 26.4.0.6-beta+ |
 | 26.3 | Fabric Loader 0.19.3+ with Fabric API 0.165.0+26.3 |
 | 26.3 | NeoForge 26.3.0.100+ |
 | 26.2 | Fabric Loader 0.18.5+ with Fabric API 0.152.2+26.2 |
@@ -58,14 +62,14 @@ Compete to strike it rich — mine ores, sell to the merchant, and be the first 
 ## Requirements
 
 ### For Players
-- **Minecraft**: Java Edition 1.20.1–26.3
+- **Minecraft**: Java Edition 1.20.1–26.4.1
 - **Mod Loader** (choose one):
-  - **26.1.1–26.3**: Fabric with Fabric API, or NeoForge (requires Java 25)
+  - **26.1.1–26.4.1**: Fabric with Fabric API, or NeoForge (requires Java 25)
   - **26.1**: NeoForge only (requires Java 25)
   - **1.21.1–1.21.11**: Fabric with Fabric API, or NeoForge
   - **1.20.1**: Fabric with Fabric API, or Forge
 ### For Developers
-- **Java Development Kit (JDK)**: 25 for 26.x, 21 for 1.21.1+, 17 for 1.20.1 (auto-downloaded by toolchain)
+- **Java Development Kit (JDK)**: 25 for 26.x, 21 for 1.21.1+, 17 for 1.20.1 (auto-downloaded by toolchain). Gradle itself always runs on JDK 25 (`gradle/gradle-daemon-jvm.properties`, also auto-downloaded)
 - **IDE**: IntelliJ IDEA (recommended) or Eclipse
 
 ## Building from Source
@@ -248,4 +252,4 @@ For issues, feature requests, or questions:
 
 ---
 
-**Developed for Minecraft Java Edition 1.20.1–26.3**
+**Developed for Minecraft Java Edition 1.20.1–26.4.1**
