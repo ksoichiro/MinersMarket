@@ -69,7 +69,7 @@ Compete to strike it rich — mine ores, sell to the merchant, and be the first 
   - **1.21.1–1.21.11**: Fabric with Fabric API, or NeoForge
   - **1.20.1**: Fabric with Fabric API, or Forge
 ### For Developers
-- **Java Development Kit (JDK)**: 25 for 26.x, 21 for 1.21.1+, 17 for 1.20.1 (auto-downloaded by toolchain)
+- **Java Development Kit (JDK)**: 25 for 26.x, 21 for 1.21.1+, 17 for 1.20.1 (auto-downloaded by toolchain). Gradle itself always runs on JDK 25 (`gradle/gradle-daemon-jvm.properties`, also auto-downloaded)
 - **IDE**: IntelliJ IDEA (recommended) or Eclipse
 
 ## Building from Source
