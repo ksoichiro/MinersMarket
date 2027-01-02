@@ -105,9 +105,9 @@ from the `MODRINTH_TOKEN` / `CURSEFORGE_TOKEN` environment variables.
 ```
 
 **Output Files** (examples):
-- `fabric-<version>/build/libs/minersmarket-*-fabric.jar` - Fabric JAR
-- `neoforge-<version>/build/libs/minersmarket-*-neoforge.jar` - NeoForge JAR (1.21.1+)
-- `forge-1.20.1/build/libs/minersmarket-*-forge.jar` - Forge JAR (1.20.1)
+- `fabric/<version>/build/libs/minersmarket-*-fabric.jar` - Fabric JAR
+- `neoforge/<version>/build/libs/minersmarket-*-neoforge.jar` - NeoForge JAR (1.21.1+)
+- `forge/1.20.1/build/libs/minersmarket-*-forge.jar` - Forge JAR (1.20.1)
 
 ## Development Setup
 
@@ -131,6 +131,28 @@ from the `MODRINTH_TOKEN` / `CURSEFORGE_TOKEN` environment variables.
 # Forge client (1.20.1)
 ./gradlew :forge:runClient -Ptarget_mc_version=1.20.1
 ```
+
+### Run the Release JAR
+
+`runClient` uses development classes, so it does not test the JAR that players install.
+For Fabric and NeoForge, `runProd` starts the game with the built JAR:
+
+```bash
+./gradlew :fabric:runProd -Ptarget_mc_version=1.21.1
+./gradlew :neoforge:runProd -Ptarget_mc_version=1.21.1
+```
+
+Forge 1.20.1 has no `runProd` task. Check its JAR in an external launcher instead, for
+example [Prism Launcher](https://prismlauncher.org/):
+
+1. Build the JAR with `./gradlew :forge:build -Ptarget_mc_version=1.20.1`
+2. Create an instance with Minecraft 1.20.1, Forge 47.3.0 and Java 17
+3. Copy `forge/1.20.1/build/libs/minersmarket-<version>+1.20.1-forge.jar` to the instance's
+   `mods` folder. Do not use the `-sources` JAR, or the JAR in `build/devlibs/`, which is
+   not remapped for production
+4. Launch the instance, wait for the title screen, then join a new world
+5. Check that `logs/latest.log` contains `Miner's Market initialized` and `Market placed at`,
+   and no mapping errors such as `NoSuchMethodError` or `NoSuchFieldError`
 
 ## Installation
 
