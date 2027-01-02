@@ -10,6 +10,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 - Minecraft 26.4 and 26.4.1 support (Fabric + NeoForge)
 
+### Fixed
+
+- Dedicated servers crashing at startup on Minecraft 1.20.1 through 26.3 (Fabric, NeoForge and Forge).
+  The crash was introduced in 0.5.0 together with the in-game config screen.
+
 ## [0.5.0]
 
 ### Added

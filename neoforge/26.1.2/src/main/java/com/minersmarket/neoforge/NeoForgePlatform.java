@@ -194,13 +194,12 @@ public class NeoForgePlatform {
             GameHudOverlay.clearFloatingTexts();
         });
 
-        container.registerExtensionPoint(IConfigScreenFactory.class,
-                (ignored, parent) -> new ConfigScreen(parent));
-        ClientConfigHooks.register(modBus);
+        ClientConfigHooks.register(modBus, container);
     }
 
-    // Client-only members isolated in a holder class: KeyMapping must not be
-    // class-loaded on a dedicated server.
+    // Client-only members isolated in a holder class: KeyMapping and Screen must not be
+    // class-loaded on a dedicated server. Verifying a method that returns or passes
+    // ConfigScreen as a Screen loads both, so the config screen factory belongs here too.
     private static final class ClientConfigHooks {
         private static final KeyMapping.Category CATEGORY = new KeyMapping.Category(
                 Identifier.fromNamespaceAndPath(MinersMarket.MOD_ID, "main"));
@@ -209,7 +208,9 @@ public class NeoForgePlatform {
                 InputConstants.UNKNOWN.getValue(),
                 CATEGORY);
 
-        static void register(IEventBus modBus) {
+        static void register(IEventBus modBus, ModContainer container) {
+            container.registerExtensionPoint(IConfigScreenFactory.class,
+                    (ignored, parent) -> new ConfigScreen(parent));
             modBus.addListener((RegisterKeyMappingsEvent event) -> event.register(OPEN_CONFIG_KEY));
             NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> {
                 Minecraft minecraft = Minecraft.getInstance();

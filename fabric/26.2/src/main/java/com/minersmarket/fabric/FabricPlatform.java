@@ -175,16 +175,24 @@ public class FabricPlatform {
             GameHudOverlay.clearFloatingTexts();
         });
 
-        KeyMapping.Category category = new KeyMapping.Category(
-                Identifier.fromNamespaceAndPath(MinersMarket.MOD_ID, "main"));
-        KeyMapping openConfigKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.minersmarket.open_config",
-                InputConstants.UNKNOWN.getValue(),
-                category));
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (openConfigKey.consumeClick()) {
-                client.setScreenAndShow(new ConfigScreen(client.gui.screen()));
-            }
-        });
+        ClientConfigHooks.register();
+    }
+
+    // Isolated in a holder class: verifying a method that passes ConfigScreen as a Screen
+    // loads both classes, which crashes a dedicated server as soon as FabricPlatform is used.
+    private static final class ClientConfigHooks {
+        static void register() {
+            KeyMapping.Category category = new KeyMapping.Category(
+                    Identifier.fromNamespaceAndPath(MinersMarket.MOD_ID, "main"));
+            KeyMapping openConfigKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                    "key.minersmarket.open_config",
+                    InputConstants.UNKNOWN.getValue(),
+                    category));
+            ClientTickEvents.END_CLIENT_TICK.register(client -> {
+                while (openConfigKey.consumeClick()) {
+                    client.setScreenAndShow(new ConfigScreen(client.gui.screen()));
+                }
+            });
+        }
     }
 }
