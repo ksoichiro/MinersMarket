@@ -6,6 +6,13 @@ plugins {
     id 'net.neoforged.moddev.legacyforge' version "${moddevgradle_version}" apply false
 }
 
+// Shared Gradle scripts live in a git submodule and are applied below.
+if (!file('gradle/shared/release-modrinth.gradle').exists()) {
+    throw new GradleException(
+        "Shared Gradle scripts not found. Run: git submodule update --init"
+    )
+}
+
 // Multi-version support: Load version-specific properties
 ext.loadVersionProperties = { String version ->
     def propsFile = file("props/${version}.properties")
@@ -111,8 +118,14 @@ subprojects {
 
     // Platform modules (fabric, neoforge, forge)
     if (project.name in ['fabric', 'neoforge', 'forge']) {
-        // Production run support (runProd)
-        apply from: "${rootDir}/gradle/prod-run.gradle"
+        // Production run support (runProd), from the shared scripts submodule.
+        // Not available for Forge 1.20.1: the shared script skips Forge < 50.
+        apply from: "${rootDir}/gradle/shared/prod-run.gradle"
+        if (project.name == 'fabric') {
+            dependencies {
+                prodMods "net.fabricmc.fabric-api:fabric-api:${project.ext.fabric_api_version}"
+            }
+        }
 
         // Common resource processing (pack.mcmeta format expansion)
         tasks.withType(ProcessResources).configureEach {
@@ -139,10 +152,5 @@ apply from: 'gradle/multi-version-tasks.gradle'
 
 // Shared release tasks (git submodule).
 // Provides releaseModrinth / releaseCurseForge, replacing scripts/release*.sh.
-if (!file('gradle/shared/release-modrinth.gradle').exists()) {
-    throw new GradleException(
-        "Shared Gradle scripts not found. Run: git submodule update --init"
-    )
-}
 apply from: 'gradle/shared/release-modrinth.gradle'
 apply from: 'gradle/shared/release-curseforge.gradle'
