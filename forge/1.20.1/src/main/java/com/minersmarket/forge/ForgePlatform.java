@@ -204,13 +204,12 @@ public class ForgePlatform {
             GameHudOverlay.clearFloatingTexts();
         });
 
-        ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
-                () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new ConfigScreen(parent)));
         ClientConfigHooks.register(modBus);
     }
 
-    // Client-only members isolated in a holder class: KeyMapping must not be
-    // class-loaded on a dedicated server.
+    // Client-only members isolated in a holder class: KeyMapping and Screen must not be
+    // class-loaded on a dedicated server. Verifying a method that returns or passes
+    // ConfigScreen as a Screen loads both, so the config screen factory belongs here too.
     private static final class ClientConfigHooks {
         private static final KeyMapping OPEN_CONFIG_KEY = new KeyMapping(
                 "key.minersmarket.open_config",
@@ -218,6 +217,8 @@ public class ForgePlatform {
                 "key.categories.minersmarket");
 
         static void register(IEventBus modBus) {
+            ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
+                    () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new ConfigScreen(parent)));
             modBus.addListener((RegisterKeyMappingsEvent event) -> event.register(OPEN_CONFIG_KEY));
             MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) -> {
                 if (event.phase != TickEvent.Phase.END) {
